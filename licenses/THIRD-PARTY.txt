@@ -1,0 +1,20 @@
+Third-party open-source components & notices
+
+- ps3recomp / ps3kit runtime (sp00nznet, Arnaldo Lima, and contributors) - MIT (ps3recomp-MIT.txt)
+- Launcher & port architecture adapted from God of War: Ascension recompilation project (Arnaldo Lima and contributors) - MIT
+- Dear ImGui v1.91.8 (native C++20 launcher UI) - MIT (LICENSE-imgui.txt)
+- nlohmann/json v3.11.3 - MIT (LICENSE-nlohmann-json.txt)
+- miniz v3.0.2 (zlib inflate, ZIP read/write, CRC-32) - MIT (LICENSE-miniz.txt)
+- stb_image / stb_image_write (Sean Barrett) - MIT / Public Domain
+- SDL2 2.32 - zlib (SDL2-zlib.txt)
+- AMD FidelityFX SDK (FSR 3.1) - MIT (AMD-FidelityFX-MIT.txt, FSR-CREDITS.txt)
+- NVIDIA Streamline SDK v2.14.16 headers - MIT (NVIDIA-Streamline-MIT.txt).
+  No NVIDIA proprietary binaries or DLLs are redistributed in this package; users may
+  optionally download the official runtime DLLs from NVIDIA-RTX/Streamline inside the
+  launcher after personally accepting the NVIDIA RTX SDKs License.
+- Microsoft DirectX Shader Compiler (dxcompiler.dll, dxil.dll) - University of Illinois / NCSA Open Source License (DXC-LLVM-NCSA.txt)
+- FFmpeg n9.0, LGPL v3 shared build by BtbN (https://github.com/BtbN/FFmpeg-Builds),
+  unmodified DLLs and ffmpeg.exe - LGPL v3 (ffmpeg-LGPL.txt).
+  Source: https://github.com/FFmpeg/FFmpeg/tree/release/9.0
+- Cinzel typeface - SIL Open Font License 1.1 (cinzel-OFL.txt)
+- Disc APP SELF decryption helper adapted from GoW-Ascension-Recomp and RPCS3 Crypto/unself.cpp (https://github.com/RPCS3/rpcs3, GPL-2.0)

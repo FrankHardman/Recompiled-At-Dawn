@@ -1,0 +1,36 @@
+Recompiled At Dawn — Distribution License & Notice
+Copyright (c) 2026 Recompiled At Dawn Authors. All Rights Reserved.
+
+1. Proprietary Code & Prebuilt Binaries
+   All original Recompiled At Dawn source code, custom launchers, user interfaces,
+   tooling, integration layers, and prebuilt binary executables distributed in
+   official GitHub Releases are proprietary and closed-source. All rights are
+   reserved by the Recompiled At Dawn authors.
+
+   Permission is granted to download and use unmodified official prebuilt binary
+   releases for personal, non-commercial use with your own legally obtained copy
+   of God of War: Origins Collection (PS3, US BCUS98289 v1.00). Redistribution,
+   modification, commercial exploitation, or reverse engineering of Recompiled At
+   Dawn's proprietary components is not permitted without prior written consent.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+2. Third-Party Open-Source Components
+   Official binary releases incorporate or interact with third-party open-source
+   libraries and assets, each of which remains governed by its own respective
+   license. Complete attribution and license texts are provided in the `licenses/`
+   directory (see `licenses/THIRD-PARTY.txt`).
+
+3. Trademarks & Game Assets
+   Zero copyrighted game code, executables, artwork, audio, video, or disc assets
+   are hosted in this repository or included in any release. "God of War" and
+   "PlayStation" are trademarks of Sony Interactive Entertainment. Recompiled At
+   Dawn is an independent fan preservation project and is not affiliated with,
+   endorsed by, or connected to Sony Interactive Entertainment, Santa Monica
+   Studio, or Ready At Dawn Studios.

@@ -1,0 +1,11 @@
+# ar-fsr credits
+
+- **Ascension-R** (https://github.com/rigaz29/Ascension-R, commit 70645f1), Copyright (c) 2026 Ryan Bagas, MIT License.
+  The plan and measurements behind this work come from their `docs/notes-2026-11-07-fsr31-plan.md`: frame generation
+  through AMD's proxy swap chain, the camera in `c264..c267`, pacing with hybrid spin + fence waits, VSync on with the
+  game at half the refresh, MLAA off because it makes the depth the next frame's, moving objects from the title's own
+  motion-blur velocity draws (`c335`). No code of theirs was copied (their glue targets another runtime); the MIT text
+  is kept in `libs/video/rsx_fsr3.h` with the credit.
+- **AMD FidelityFX SDK 2.4.0** (MIT): API headers copied to `libs/video/third_party/ffx` (licence `LICENSE.md` there);
+  the signed DLLs `amd_fidelityfx_loader_dx12.dll`, `amd_fidelityfx_framegeneration_dx12.dll`,
+  `amd_fidelityfx_upscaler_dx12.dll` are loaded at run time (next to the test exe / `FSR3_DIR`), not linked.

@@ -1,0 +1,454 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Recompiled At Dawn",
+  "repo": "FrankHardman/Recompiled-At-Dawn",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your US God of War: Origins Collection disc image (.dec.iso / .iso) or PS3_GAME folder (BCUS98289 v1.00).",
+      "help": "Decrypted US BCUS98289 v1.00 disc image or extracted PS3_GAME folder. Your files are read in place and never modified.",
+      "formats": [
+        { "type": "file", "extensions": ["iso"] },
+        { "type": "folder" }
+      ],
+      "check": {
+        "ids": ["BCUS98289"]
+      }
+    }
+  ],
+  "games": [
+    {
+      "id": "coo",
+      "name": "God of War: Chains of Olympus",
+      "console": "ps3",
+      "args": ["--game", "coo"]
+    },
+    {
+      "id": "gos",
+      "name": "God of War: Ghost of Sparta",
+      "console": "ps3",
+      "args": ["--game", "gos"]
+    }
+  ],
+  "start": {
+    "program": ["God of War Origins Launcher.exe"],
+    "args": ["--play", "--source={input:game}"]
+  },
+  "prepare": {
+    "program": ["God of War Origins Launcher.exe"],
+    "args": ["--prepare", "--source={input:game}"],
+    "label": "Decrypting PS3 executables (COO_PPU.SELF & GOS_PPU.SELF) from your disc",
+    "done": [
+      "{data}/eboot/COO_PPU.ELF",
+      "{data}/eboot/GOS_PPU.ELF"
+    ],
+    "options": [
+      {
+        "id": "dlss",
+        "label": "NVIDIA DLSS Frame Generation",
+        "note": "Downloads the official NVIDIA Streamline SDK v2.14.16 runtime DLLs for RTX 40-series or newer GPUs.",
+        "gpu": "nvidia",
+        "os": ["windows"],
+        "args": ["--fetch-dlss", "--accept-nvidia-license"],
+        "license": {
+          "name": "NVIDIA RTX SDKs License",
+          "url": "https://github.com/NVIDIA/DLSS/blob/main/LICENSE.txt"
+        }
+      }
+    ]
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "json",
+      "file": [{ "path": "{data}/settings.json" }],
+      "ensure": {
+        "settings_schema": "2"
+      },
+      "new": {
+        "settings_schema": "2",
+        "display_mode": "\"window\"",
+        "window_size": "\"1280x720\"",
+        "render_scale": "\"200\"",
+        "fps_cap": "\"60\"",
+        "vsync": "\"auto\"",
+        "aspect": "\"keep\"",
+        "aa_mode": "\"smaa\"",
+        "smaa": "\"1\"",
+        "fg_mode": "\"0\"",
+        "fg_multiplier": "\"2\"",
+        "sharpen": "\"80\"",
+        "vibrance": "\"50\"",
+        "aniso": "\"8\"",
+        "disable_bloom": "\"0\"",
+        "language": "\"1\"",
+        "trophy_notifications": "\"1\"",
+        "perf_overlay": "\"1\"",
+        "pad_rumble": "\"1\"",
+        "enter_button": "\"cross\"",
+        "hide_while_playing": "\"1\""
+      }
+    }
+  ],
+  "groups": [
+    { "id": "Advanced", "advanced": true }
+  ],
+  "settings": [
+    {
+      "id": "display_mode",
+      "label": "Display Mode",
+      "help": "Windowed or borderless full screen (press F11 or Alt+Enter to toggle in-game).",
+      "group": "Display",
+      "choices": [
+        { "label": "Window", "set": { "display_mode": "\"window\"" } },
+        { "label": "Full screen (borderless)", "set": { "display_mode": "\"fullscreen\"" } }
+      ],
+      "defaults": { "display_mode": "\"window\"" }
+    },
+    {
+      "id": "window_size",
+      "label": "Window Size",
+      "help": "Window dimensions when running in windowed mode.",
+      "group": "Display",
+      "when": { "display_mode": "\"window\"" },
+      "choices": [
+        { "label": "1280 x 720", "set": { "window_size": "\"1280x720\"" } },
+        { "label": "1280 x 800 (16:10)", "set": { "window_size": "\"1280x800\"" } },
+        { "label": "1600 x 900", "set": { "window_size": "\"1600x900\"" } },
+        { "label": "1920 x 1080", "set": { "window_size": "\"1920x1080\"" } },
+        { "label": "2560 x 1440", "set": { "window_size": "\"2560x1440\"" } },
+        { "label": "3840 x 2160", "set": { "window_size": "\"3840x2160\"" } }
+      ],
+      "defaults": { "window_size": "\"1280x720\"" }
+    },
+    {
+      "id": "quality_preset",
+      "label": "Quality Preset",
+      "help": "One-click graphics preset. Handheld sets 720p internal, 60 FPS, SMAA, RCAS 60%, Aniso 8x, borderless fullscreen, and hides the built-in performance overlay.",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "Low-end PC (540p · 30 FPS)",
+          "set": {
+            "render_scale": "\"75\"",
+            "fps_cap": "\"30\"",
+            "aa_mode": "\"0\"",
+            "smaa": "\"0\"",
+            "fg_mode": "\"0\"",
+            "sharpen": "\"0\"",
+            "aniso": "\"0\""
+          }
+        },
+        {
+          "label": "Handheld (720p · 60 FPS · Fullscreen)",
+          "set": {
+            "render_scale": "\"100\"",
+            "fps_cap": "\"60\"",
+            "aa_mode": "\"smaa\"",
+            "smaa": "\"1\"",
+            "fg_mode": "\"0\"",
+            "sharpen": "\"60\"",
+            "aniso": "\"8\"",
+            "display_mode": "\"fullscreen\"",
+            "perf_overlay": "\"0\""
+          }
+        },
+        {
+          "label": "Balanced (1080p · 60 FPS)",
+          "set": {
+            "render_scale": "\"150\"",
+            "fps_cap": "\"60\"",
+            "aa_mode": "\"smaa\"",
+            "smaa": "\"1\"",
+            "fg_mode": "\"0\"",
+            "sharpen": "\"60\"",
+            "aniso": "\"8\""
+          }
+        },
+        {
+          "label": "High (1440p · 60 FPS)",
+          "set": {
+            "render_scale": "\"200\"",
+            "fps_cap": "\"60\"",
+            "aa_mode": "\"smaa\"",
+            "smaa": "\"1\"",
+            "fg_mode": "\"0\"",
+            "sharpen": "\"80\"",
+            "aniso": "\"16\""
+          }
+        },
+        {
+          "label": "Ultra (4K · 60 FPS)",
+          "set": {
+            "render_scale": "\"300\"",
+            "fps_cap": "\"60\"",
+            "aa_mode": "\"smaa\"",
+            "smaa": "\"1\"",
+            "fg_mode": "\"0\"",
+            "sharpen": "\"80\"",
+            "aniso": "\"16\""
+          }
+        }
+      ],
+      "defaults": {
+        "render_scale": "\"200\"",
+        "fps_cap": "\"60\"",
+        "aa_mode": "\"smaa\"",
+        "smaa": "\"1\"",
+        "fg_mode": "\"0\"",
+        "sharpen": "\"80\"",
+        "aniso": "\"8\""
+      }
+    },
+    {
+      "id": "render_scale",
+      "label": "Render Resolution",
+      "help": "Internal 3D rendering resolution. 540p and 360p help integrated GPUs and laptops; 720p is the original PS3 HD target.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "360p (50%)", "set": { "render_scale": "\"50\"" } },
+        { "label": "540p (75%)", "set": { "render_scale": "\"75\"" } },
+        { "label": "720p (100%)", "set": { "render_scale": "\"100\"" } },
+        { "label": "1080p (150%)", "set": { "render_scale": "\"150\"" } },
+        { "label": "1440p (200%)", "set": { "render_scale": "\"200\"" } },
+        { "label": "4K (300%)", "set": { "render_scale": "\"300\"" } },
+        { "label": "5K (400%)", "set": { "render_scale": "\"400\"" } }
+      ],
+      "defaults": { "render_scale": "\"200\"" }
+    },
+    {
+      "id": "fps_cap",
+      "label": "Frame Rate Limit",
+      "help": "Target frame rate. Both games run natively at 60 FPS on PS3.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "60 FPS (original)", "set": { "fps_cap": "\"60\"" } },
+        { "label": "45 FPS (VRR)", "set": { "fps_cap": "\"45\"" } },
+        { "label": "40 FPS (120 Hz)", "set": { "fps_cap": "\"40\"" } },
+        { "label": "30 FPS (lower-end PCs)", "set": { "fps_cap": "\"30\"" } }
+      ],
+      "defaults": { "fps_cap": "\"60\"" }
+    },
+    {
+      "id": "vsync",
+      "label": "V-Sync",
+      "help": "Vertical synchronization or G-Sync / FreeSync VRR mode.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Auto", "set": { "vsync": "\"auto\"" } },
+        { "label": "On", "set": { "vsync": "\"1\"" } },
+        { "label": "Off", "set": { "vsync": "\"0\"" } },
+        { "label": "G-Sync / FreeSync (VRR)", "set": { "vsync": "\"vrr\"" } }
+      ],
+      "defaults": { "vsync": "\"auto\"" }
+    },
+    {
+      "id": "aa_mode",
+      "label": "Anti-Aliasing",
+      "help": "Edge smoothing method applied to the rendered frame.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Off", "set": { "aa_mode": "\"0\"", "smaa": "\"0\"" } },
+        { "label": "SMAA", "set": { "aa_mode": "\"smaa\"", "smaa": "\"1\"" } },
+        { "label": "AMD FSR 3.1 Native AA", "set": { "aa_mode": "\"fsr\"", "smaa": "\"0\"" } }
+      ],
+      "defaults": { "aa_mode": "\"smaa\"", "smaa": "\"1\"" }
+    },
+    {
+      "id": "fg_mode",
+      "label": "Frame Generation",
+      "help": "AMD FSR 3.1 works on any DX12 GPU. NVIDIA DLSS requires an RTX 40-series+ GPU with HAGS enabled and the DLSS setup option.",
+      "group": "Frame Generation",
+      "choices": [
+        { "label": "Off", "set": { "fg_mode": "\"0\"" } },
+        { "label": "AMD FSR 3.1", "set": { "fg_mode": "\"fsr\"" } },
+        { "label": "NVIDIA DLSS", "set": { "fg_mode": "\"dlss\"" } }
+      ],
+      "defaults": { "fg_mode": "\"0\"" }
+    },
+    {
+      "id": "fg_multiplier",
+      "label": "Frame Generation Multiplier",
+      "help": "Presented frame multiplier when Frame Generation is enabled (needs a >60 Hz display for >60 FPS).",
+      "group": "Frame Generation",
+      "choices": [
+        { "label": "2x", "set": { "fg_multiplier": "\"2\"" } },
+        { "label": "3x", "set": { "fg_multiplier": "\"3\"" } },
+        { "label": "4x", "set": { "fg_multiplier": "\"4\"" } }
+      ],
+      "defaults": { "fg_multiplier": "\"2\"" }
+    },
+    {
+      "id": "aniso",
+      "label": "Anisotropic Filtering",
+      "help": "Sharpens textures viewed at oblique angles.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Game default", "set": { "aniso": "\"0\"" } },
+        { "label": "2x", "set": { "aniso": "\"2\"" } },
+        { "label": "4x", "set": { "aniso": "\"4\"" } },
+        { "label": "8x", "set": { "aniso": "\"8\"" } },
+        { "label": "16x", "set": { "aniso": "\"16\"" } }
+      ],
+      "defaults": { "aniso": "\"8\"" }
+    },
+    {
+      "id": "sharpen",
+      "label": "RCAS Sharpening",
+      "help": "Post-process contrast-adaptive sharpening strength.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Off", "set": { "sharpen": "\"0\"" } },
+        { "label": "40%", "set": { "sharpen": "\"40\"" } },
+        { "label": "60%", "set": { "sharpen": "\"60\"" } },
+        { "label": "80%", "set": { "sharpen": "\"80\"" } },
+        { "label": "100%", "set": { "sharpen": "\"100\"" } }
+      ],
+      "defaults": { "sharpen": "\"80\"" }
+    },
+    {
+      "id": "vibrance",
+      "label": "Color Vibrance",
+      "help": "Subtle saturation boost on the final image.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Off", "set": { "vibrance": "\"0\"" } },
+        { "label": "Low (25%)", "set": { "vibrance": "\"25\"" } },
+        { "label": "Medium (50%)", "set": { "vibrance": "\"50\"" } },
+        { "label": "High (75%)", "set": { "vibrance": "\"75\"" } },
+        { "label": "Max (100%)", "set": { "vibrance": "\"100\"" } }
+      ],
+      "defaults": { "vibrance": "\"50\"" }
+    },
+    {
+      "id": "disable_bloom",
+      "label": "Disable Bloom",
+      "help": "Disables the games' bloom post-processing glow.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Off (original bloom)", "set": { "disable_bloom": "\"0\"" } },
+        { "label": "On (bloom disabled)", "set": { "disable_bloom": "\"1\"" } }
+      ],
+      "defaults": { "disable_bloom": "\"0\"" }
+    },
+    {
+      "id": "language",
+      "label": "Game Language",
+      "help": "PS3 system language used for menus, subtitles, and voices (US BCUS98289 supports English, French, Spanish).",
+      "group": "Gameplay",
+      "choices": [
+        { "label": "English (US)", "set": { "language": "\"1\"" } },
+        { "label": "Français", "set": { "language": "\"2\"" } },
+        { "label": "Español", "set": { "language": "\"3\"" } }
+      ],
+      "defaults": { "language": "\"1\"" }
+    },
+    {
+      "id": "trophy_notifications",
+      "label": "Trophy Pop-Up Notifications",
+      "help": "Show a PS3-style notification toast and chime when a trophy unlocks.",
+      "group": "Gameplay",
+      "choices": [
+        { "label": "On", "set": { "trophy_notifications": "\"1\"" } },
+        { "label": "Off", "set": { "trophy_notifications": "\"0\"" } }
+      ],
+      "defaults": { "trophy_notifications": "\"1\"" }
+    },
+    {
+      "id": "pad_rumble",
+      "label": "Controller Vibration",
+      "help": "Enable gamepad rumble feedback during combat and QTEs.",
+      "group": "Controls",
+      "choices": [
+        { "label": "On", "set": { "pad_rumble": "\"1\"" } },
+        { "label": "Off", "set": { "pad_rumble": "\"0\"" } }
+      ],
+      "defaults": { "pad_rumble": "\"1\"" }
+    },
+    {
+      "id": "enter_button",
+      "label": "Confirm Button",
+      "help": "Button used to confirm PS3 system save/load dialogs.",
+      "group": "Controls",
+      "choices": [
+        { "label": "Cross confirms (West)", "set": { "enter_button": "\"cross\"" } },
+        { "label": "Circle confirms (Japan)", "set": { "enter_button": "\"circle\"" } }
+      ],
+      "defaults": { "enter_button": "\"cross\"" }
+    },
+    {
+      "id": "perf_overlay",
+      "label": "Performance Overlay",
+      "help": "Show the in-game FPS and frame-time HUD (also toggleable via F1).",
+      "group": "Advanced",
+      "advanced": true,
+      "choices": [
+        { "label": "On", "set": { "perf_overlay": "\"1\"" } },
+        { "label": "Off", "set": { "perf_overlay": "\"0\"" } }
+      ],
+      "defaults": { "perf_overlay": "\"1\"" }
+    },
+    {
+      "id": "aspect",
+      "label": "Aspect Ratio",
+      "help": "Keep native 16:9 presentation or stretch to fill non-16:9 displays.",
+      "group": "Advanced",
+      "advanced": true,
+      "choices": [
+        { "label": "Keep 16:9", "set": { "aspect": "\"keep\"" } },
+        { "label": "Stretch", "set": { "aspect": "\"stretch\"" } }
+      ],
+      "defaults": { "aspect": "\"keep\"" }
+    }
+  ],
+  "saves": [
+    "{data}/gamedata/dev_hdd0/home/00000001/savedata",
+    "{data}/gamedata/trophies"
+  ],
+  "folders": {
+    "logs": [{ "path": "{data}/logs" }],
+    "saves": [{ "path": "{data}/gamedata/dev_hdd0/home/00000001/savedata" }],
+    "cache": [{ "path": "{data}/cache" }]
+  },
+  "actions": [
+    {
+      "id": "open_saves",
+      "label": "Open Saves Folder",
+      "open": "saves"
+    },
+    {
+      "id": "open_logs",
+      "label": "Open Logs Folder",
+      "open": "logs"
+    },
+    {
+      "id": "clear_shaders",
+      "label": "Clear Shader Cache",
+      "help": "Deletes cached Direct3D 12 shaders so they recompile cleanly.",
+      "clear": "cache/shaders"
+    }
+  ],
+  "mods": false,
+  "exit_codes": {
+    "3221225501": "Your processor does not support AVX2 (Intel Haswell 4th-gen / AMD Ryzen or newer is required)."
+  },
+  "system": {
+    "windows": {
+      "version": "10",
+      "graphics": {
+        "d3d12": "12_0"
+      }
+    },
+    "minimum": {
+      "os": "Windows 10 or Windows 11 (64-bit)",
+      "cpu": "x86-64 processor with AVX2 (Intel Haswell 4th-gen / AMD Ryzen or newer)",
+      "cpu_features": ["avx2"],
+      "gpu": "DirectX 12 compatible GPU with Shader Model 6.0 support"
+    },
+    "recommended": {
+      "cpu": "8 cores recommended (PS3 SPU workloads run natively on CPU threads)"
+    },
+    "notes": "Requires your own legally obtained US God of War: Origins Collection (BCUS98289 v1.00) decrypted .iso or PS3_GAME folder. Optional NVIDIA DLSS Frame Generation requires Windows 10 20H1+ / 11 with HAGS enabled and an NVIDIA GeForce RTX 40-series or newer GPU."
+  }
+}
